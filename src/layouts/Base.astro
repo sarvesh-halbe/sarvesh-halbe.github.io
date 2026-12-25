@@ -111,10 +111,10 @@ const u = (p: string) => base.replace(/\/$/, '') + p;
   .top-in { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; flex-wrap: wrap; }
   .brand { text-decoration: none; color: var(--head); font-weight: 500; transition: color 0.3s var(--ease); }
   .brand:hover { color: var(--amber); }
-  .top nav { display: flex; gap: clamp(2px, 0.8vw, 8px); flex-wrap: wrap; }
-  .top nav a { text-decoration: none; color: var(--head); font-size: 15px; font-weight: 500; letter-spacing: 0.01em; padding: 7px 14px; border-radius: 999px; border: 1px solid transparent; transition: color 0.3s var(--ease), background 0.3s var(--ease), border-color 0.3s var(--ease); }
-  .top nav a:hover, .top nav a:focus-visible { color: var(--amber); background: var(--amber-wash); border-color: var(--amber-line); }
-  .top nav a[aria-current='true'] { color: var(--amber); border-color: var(--amber-line); }
+  .top nav { display: flex; gap: clamp(6px, 0.9vw, 10px); flex-wrap: wrap; }
+  .top nav a { text-decoration: none; color: var(--amber); font-size: 15px; font-weight: 500; letter-spacing: 0.01em; padding: 7px 16px; border-radius: 999px; border: 1px solid var(--amber-line); background: rgba(233, 190, 122, 0.06); transition: color 0.3s var(--ease), background 0.3s var(--ease), border-color 0.3s var(--ease); }
+  .top nav a:hover, .top nav a:focus-visible { color: #15120c; background: var(--amber); border-color: var(--amber); }
+  .top nav a[aria-current='true'] { color: #f6dcae; background: rgba(233, 190, 122, 0.16); border-color: var(--amber); }
 
   section { padding: clamp(56px, 9vw, 112px) 0; }
   section + section { border-top: 1px solid var(--line); }
