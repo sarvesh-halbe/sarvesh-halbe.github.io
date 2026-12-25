@@ -46,6 +46,7 @@ export interface Project {
   problem?: string;
   approach?: string;
   deliverables?: string[]; // for planned work: what the project will produce
+  evaluation?: string[]; // how it was checked, including what has not been measured yet
   metrics: Metric[];
   links: ProjectLink[];
   image?: { src: string; alt: string };
@@ -75,18 +76,35 @@ export const projects: Project[] = [
     image: { src: '/projects/kv-lease-agents.png', alt: 'Throughput vs number of agents: stock vLLM falls from 0.42 to 0.33 jobs/s past 6 agents, cache holding with reorder stays near 0.45, and CPU offload reaches about 0.6.' },
   },
   {
-    slug: 'project-two',
-    title: 'Project Two',
-    summary: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    status: 'placeholder',
+    slug: 'uccl-compress-only-mr',
+    title: 'Compression-only memory registration in UCCL',
+    summary: 'Skipped RDMA memory registration for GPU buffers that are only sent compressed, in an open-source GPU communication library. Merged upstream.',
+    status: 'shipped',
     section: 'selected',
-    tags: ['Lorem', 'Ipsum'],
-    role: 'Lorem ipsum',
-    period: 'Lorem ipsum',
-    problem: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    approach: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
+    tags: ['GPU communication', 'RDMA', 'C++', 'Open source'],
+    role: 'Open-source contributor, UCCL',
+    period: 'Sep–Oct 2026',
+    problem:
+      'UCCL registers a GPU buffer with the NIC as an RDMA memory region before sending it, and registration goes through the NIC driver. When a write is compressed, what goes over the wire is a compressed copy in UCCL\'s own buffers, yet the user buffer was still registered: a memory region the NIC never used, paid for on every registration.',
+    approach:
+      'I added reg_compress_only(), which prepares the compression context without creating a memory region, and left the existing reg() path untouched. Because the handle has no memory region, a transfer that cannot be compressed is rejected instead of silently falling back to an RDMA send. The check covers write, write_async and writev; the handle cannot be a read destination and must be written with exactly the registered address and length.',
+    deliverables: [
+      'New engine API and Python binding, merged as uccl-project/uccl#1058 (+428 / −16 across 10 files)',
+      'Regression test for the compressed transfer and the rejection path',
+      'Design notes with diagrams of both call paths, handle contents and memory-region lifetime',
+      'A benchmark comparing reg() and reg_compress_only() in cold, fresh-address and warm-cache scenarios, with a mode that checks no memory region is created',
+    ],
+    evaluation: [
+      'On an NVIDIA GH200, a 1 MiB bfloat16 compression-only transfer completes, and a request below the compression threshold is rejected.',
+      'With temporary instrumentation, the user buffer never reaches memory registration, and the existing compression test still passes.',
+      'Not measured yet: how much time and pinned memory this saves. The benchmark is ready; numbers will be added after it runs on GPU hardware.',
+    ],
     metrics: [],
-    links: [],
+    links: [
+      { label: 'Code and benchmark', url: 'https://github.com/sarvesh-halbe/uccl-compress-only-mr' },
+      { label: 'Merged PR', url: 'https://github.com/uccl-project/uccl/pull/1058' },
+      { label: 'Design notes', url: 'https://github.com/sarvesh-halbe/uccl-compress-only-mr/blob/main/docs/design.md' },
+    ],
   },
   {
     slug: 'project-three',

@@ -39,6 +39,12 @@ const label = statusLabel[p.status];
             <ul>{p.deliverables.map((d) => <li>{d}</li>)}</ul>
           </>
         )}
+        {p.evaluation && p.evaluation.length > 0 && (
+          <>
+            <h2>How it was checked</h2>
+            <ul>{p.evaluation.map((e) => <li>{e}</li>)}</ul>
+          </>
+        )}
         {p.metrics.length > 0 && (
           <>
             <h2>Results</h2>

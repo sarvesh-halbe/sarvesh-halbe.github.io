@@ -35,11 +35,11 @@ const u = (p: string) => base.replace(/\/$/, '') + p;
       <div class="wrap top-in">
         <a class="brand" href={u('/')}>{site.name}</a>
         <nav aria-label="Primary">
-          <a href={u('/#work')}>Projects</a>
-          <a href={u('/#experience')}>Experience</a>
+          <a href={u('/#work')} data-spy="work">Projects</a>
+          <a href={u('/#experience')} data-spy="experience">Experience</a>
           {site.resume && <a href={u(site.resume)}>Résumé</a>}
           {site.github && <a href={site.github} rel="me">GitHub</a>}
-          <a href={u('/#contact')}>Contact</a>
+          <a href={u('/#contact')} data-spy="contact">Contact</a>
         </nav>
       </div>
     </header>
@@ -57,6 +57,18 @@ const u = (p: string) => base.replace(/\/$/, '') + p;
         </p>
       </div>
     </footer>
+    <script>
+      // header: mark the section you are in
+      const spy = [...document.querySelectorAll<HTMLAnchorElement>('[data-spy]')];
+      const secs = spy.map((a) => document.getElementById(a.dataset.spy!)).filter(Boolean) as HTMLElement[];
+      if (secs.length) {
+        const io = new IntersectionObserver((es) => {
+          for (const e of es) if (e.isIntersecting) spy.forEach((a) => a.setAttribute('aria-current', String(a.dataset.spy === e.target.id)));
+        }, { rootMargin: '-45% 0px -45% 0px' });
+        secs.forEach((s) => io.observe(s));
+        addEventListener('scroll', () => { if (scrollY < 80) spy.forEach((a) => a.setAttribute('aria-current', 'false')); }, { passive: true });
+      }
+    </script>
   </body>
 </html>
 
@@ -95,15 +107,14 @@ const u = (p: string) => base.replace(/\/$/, '') + p;
   .skip { position: absolute; left: 12px; top: -48px; background: var(--head); color: var(--bg); padding: 8px 12px; z-index: 10; }
   .skip:focus { top: 12px; }
 
-  .top { border-bottom: 1px solid var(--line); }
+  .top { border-bottom: 1px solid rgba(233, 190, 122, 0.14); background: linear-gradient(to bottom, rgba(9, 11, 18, 0.88), rgba(9, 11, 18, 0.62)); backdrop-filter: blur(12px) saturate(1.2); -webkit-backdrop-filter: blur(12px) saturate(1.2); }
   .top-in { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; flex-wrap: wrap; }
   .brand { text-decoration: none; color: var(--head); font-weight: 500; transition: color 0.3s var(--ease); }
   .brand:hover { color: var(--amber); }
-  .top nav { display: flex; gap: clamp(14px, 2.6vw, 26px); flex-wrap: wrap; }
-  .top nav a { position: relative; text-decoration: none; color: var(--text); font-size: 15px; padding: 10px 0; transition: color 0.3s var(--ease); }
-  .top nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 4px; height: 1px; background: var(--amber); transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease); }
-  .top nav a:hover, .top nav a:focus-visible { color: var(--amber); }
-  .top nav a:hover::after, .top nav a:focus-visible::after { transform: scaleX(1); }
+  .top nav { display: flex; gap: clamp(2px, 0.8vw, 8px); flex-wrap: wrap; }
+  .top nav a { text-decoration: none; color: var(--head); font-size: 15px; font-weight: 500; letter-spacing: 0.01em; padding: 7px 14px; border-radius: 999px; border: 1px solid transparent; transition: color 0.3s var(--ease), background 0.3s var(--ease), border-color 0.3s var(--ease); }
+  .top nav a:hover, .top nav a:focus-visible { color: var(--amber); background: var(--amber-wash); border-color: var(--amber-line); }
+  .top nav a[aria-current='true'] { color: var(--amber); border-color: var(--amber-line); }
 
   section { padding: clamp(56px, 9vw, 112px) 0; }
   section + section { border-top: 1px solid var(--line); }
