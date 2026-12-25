@@ -28,6 +28,7 @@ const building = projects.filter((p) => p.section === 'building');
         </dl>
         <nav class="quick" aria-label="Quick links">
           <p class="cta">
+            <a class="btn" href="#work"><Icon name="grid" />Projects</a>
             {site.resume && <a class="btn primary" href={base + site.resume}><Icon name="resume" />Résumé</a>}
             {site.github && <a class="btn" href={site.github}><Icon name="github" />GitHub</a>}
             {site.linkedin && <a class="btn" href={site.linkedin}><Icon name="linkedin" />LinkedIn</a>}
