@@ -105,6 +105,7 @@ export const projects: Project[] = [
       { label: 'Merged PR', url: 'https://github.com/uccl-project/uccl/pull/1058' },
       { label: 'Design notes', url: 'https://github.com/sarvesh-halbe/uccl-compress-only-mr/blob/main/docs/design.md' },
     ],
+    image: { src: '/projects/uccl-call-paths.svg', alt: 'Where reg() and reg_compress_only() split: both create a compression context; only reg() then looks up the MR cache for each NIC context and, on a miss, registers the buffer with the NIC driver. reg_compress_only() skips the NIC and driver and its handle holds only the compression context.' },
   },
   {
     slug: 'project-three',

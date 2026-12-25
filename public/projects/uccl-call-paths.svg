@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="t d">
+  <title id="t">Where reg() and reg_compress_only() split</title>
+  <desc id="d">Both calls share engine set-up and create a compression context. Only reg() then visits every NIC context, looks up the MR cache and, on a miss, registers the buffer with the NIC driver. reg_compress_only() marks the handle compression-only and stops, so no memory region is created.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6f7479"/></marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e9be7a"/></marker>
+    <marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7cc4c8"/></marker>
+  </defs>
+  <style>
+    text { font-family: 'Zen Kaku Gothic New', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #e6e7e8; }
+    .h { font-size: 27px; font-weight: 600; }
+    .lab { font-size: 20px; font-weight: 700; letter-spacing: 0.02em; }
+    .b { font-size: 17px; }
+    .s { font-size: 14.5px; fill: #a7abaf; }
+    .m { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 15.5px; }
+    .cap { font-size: 15px; fill: #8a9096; }
+  </style>
+  <rect width="1280" height="720" fill="#0b0c0d"/>
+
+  <text class="h" x="40" y="62">Where <tspan class="m" style="font-size:24px">reg()</tspan> and <tspan class="m" style="font-size:24px">reg_compress_only()</tspan> split</text>
+
+  <!-- shared -->
+  <rect x="40" y="290" width="236" height="140" rx="12" fill="#14171b" stroke="#2c3237"/>
+  <text class="s" x="58" y="320">BOTH CALLS</text>
+  <text class="b" x="58" y="350">engine set-up (first call)</text>
+  <text class="b" x="58" y="377">new handle</text>
+  <text class="m" x="58" y="405">make_compress_ctx()</text>
+
+  <!-- split arrows -->
+  <path d="M276 340 C 300 340, 300 215, 320 215" fill="none" stroke="#e9be7a" stroke-width="2" marker-end="url(#aa)"/>
+  <path d="M276 380 C 300 380, 300 555, 320 555" fill="none" stroke="#7cc4c8" stroke-width="2" marker-end="url(#at)"/>
+
+  <!-- reg() lane -->
+  <text class="lab m" x="322" y="140" style="fill:#e9be7a;font-size:20px">reg()</text>
+  <text class="s" x="402" y="140">registers the buffer with the NIC</text>
+  <rect x="300" y="152" width="960" height="150" rx="16" fill="rgba(233,190,122,0.05)" stroke="rgba(233,190,122,0.25)" stroke-dasharray="5 5"/>
+
+  <rect x="322" y="168" width="196" height="96" rx="10" fill="#14171b" stroke="#2c3237"/>
+  <text class="m" x="338" y="203">uccl_regmr()</text>
+  <text class="b" x="338" y="232">prepare compression</text>
+  <text class="b" x="338" y="253">context</text>
+
+  <rect x="546" y="168" width="196" height="96" rx="10" fill="rgba(233,190,122,0.10)" stroke="#e9be7a"/>
+  <text class="b" x="562" y="203">for each NIC context:</text>
+  <text class="b" x="562" y="232">look up the MR cache</text>
+
+  <rect x="770" y="168" width="214" height="96" rx="10" fill="rgba(233,190,122,0.10)" stroke="#e9be7a"/>
+  <text class="b" x="786" y="198">miss: register with</text>
+  <text class="b" x="786" y="222">the NIC driver</text>
+  <text class="m" x="786" y="248" style="font-size:12.5px">ibv_reg_mr / dmabuf_mr</text>
+  <text class="s" x="786" y="288">hit: reuse it, refs + 1</text>
+
+  <rect x="1012" y="168" width="228" height="96" rx="10" fill="#14171b" stroke="#2c3237"/>
+  <text class="s" x="1028" y="198">HANDLE HOLDS</text>
+  <text class="b" x="1028" y="226">MR keys per NIC context</text>
+  <text class="b" x="1028" y="250">+ cache references</text>
+
+  <path d="M518 216 H 544" stroke="#6f7479" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M742 216 H 768" stroke="#6f7479" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M984 216 H 1010" stroke="#6f7479" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- compress-only lane -->
+  <text class="lab m" x="322" y="480" style="fill:#7cc4c8;font-size:20px">reg_compress_only()</text>
+  <text class="s" x="584" y="480">no memory region is created</text>
+  <rect x="300" y="492" width="960" height="130" rx="16" fill="rgba(124,196,200,0.05)" stroke="rgba(124,196,200,0.25)" stroke-dasharray="5 5"/>
+
+  <rect x="322" y="508" width="196" height="96" rx="10" fill="#14171b" stroke="#7cc4c8"/>
+  <text class="m" x="338" y="543" style="font-size:13px">compress_only = true</text>
+  <text class="b" x="338" y="572">remember exact</text>
+  <text class="b" x="338" y="593">address and length</text>
+
+  <rect x="546" y="508" width="196" height="96" rx="10" fill="#14171b" stroke="#2c3237"/>
+  <text class="b" x="562" y="548">prepare compression</text>
+  <text class="b" x="562" y="572">context</text>
+
+  <path d="M742 556 H 1010" stroke="#7cc4c8" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#at)"/>
+  <text class="s" x="790" y="545">skips the NIC and the driver</text>
+
+  <rect x="1012" y="508" width="228" height="96" rx="10" fill="#14171b" stroke="#7cc4c8"/>
+  <text class="s" x="1028" y="538">HANDLE HOLDS</text>
+  <text class="b" x="1028" y="566">compression context only</text>
+  <text class="s" x="1028" y="590">sends must compress, or fail</text>
+
+  <path d="M518 556 H 544" stroke="#6f7479" stroke-width="2" marker-end="url(#a)"/>
+
+  <text class="cap" x="40" y="680">Amber boxes run only in reg(): that is the work reg_compress_only() skips. Simplified from the call-path diagram in docs/design.md.</text>
+</svg>
