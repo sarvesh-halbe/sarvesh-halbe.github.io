@@ -139,20 +139,21 @@ export const projects: Project[] = [
     ],
     image: { src: '/projects/distill-rank-methods.png', alt: 'Change in ranking score (nDCG@6) over the untrained 1B model for four training methods. On familiar questions all four gain, from 0.069 to 0.117. On new kinds of questions only on-policy GRPO (+0.042) and offline distillation (+0.047) gain; off-policy GRPO is at −0.006 and SFT at −0.034.' },
   },
-  {
-    slug: 'project-four',
-    title: 'Project Four',
-    summary: 'Duis aute irure dolor in reprehenderit in voluptate velit esse.',
-    status: 'placeholder',
-    section: 'selected',
-    tags: ['Lorem', 'Ipsum'],
-    role: 'Lorem ipsum',
-    period: 'Lorem ipsum',
-    problem: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    approach: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
-    metrics: [],
-    links: [],
-  },
+  // Hidden for now. Uncomment to show a fourth project.
+  // {
+  //   slug: 'project-four',
+  //   title: 'Project Four',
+  //   summary: 'Duis aute irure dolor in reprehenderit in voluptate velit esse.',
+  //   status: 'placeholder',
+  //   section: 'selected',
+  //   tags: ['Lorem', 'Ipsum'],
+  //   role: 'Lorem ipsum',
+  //   period: 'Lorem ipsum',
+  //   problem: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+  //   approach: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
+  //   metrics: [],
+  //   links: [],
+  // },
 ];
 
 export const statusLabel: Record<ProjectStatus, string | null> = {
