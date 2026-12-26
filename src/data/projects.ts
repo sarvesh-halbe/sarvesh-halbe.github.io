@@ -121,6 +121,10 @@ export const projects: Project[] = [
       'A reranker reorders search results so the most useful passages come first. Large ones rank well but are slow. A 2026 paper, On-Policy Distillation Meets Off-Policy GRPO, says a small student learns best by trying its own rankings and having a large teacher grade them (on-policy GRPO). I tested that claim, then checked whether better ranking gives better RAG answers.',
     approach:
       'I trained a 1B student from a 4B teacher (ZeRank-2) in four ways, with three seeds each, and repeated three of them on a 0.4B student. The claim held in part: on-policy GRPO beat off-policy GRPO, which learns from the teacher\'s rankings, at both sizes. It never clearly beat simply copying the teacher\'s scores. The 1B gives up some quality for its speed, scoring 0.499 on the main test against 0.551 for the teacher.',
+    deliverables: [
+      'Trained 1B and 0.4B rerankers on Hugging Face, for non-commercial research only. The 1B is built with Llama.',
+      'Code, results and figures for every experiment on GitHub.',
+    ],
     evaluation: [
       'The main test is a harder version of the paper\'s MAIR-11 benchmark, with wrong passages taken from keyword search. I chose it before scoring any of my own models.',
       'I reproduced the paper\'s validation scores for its 1B models, but not its MAIR-11 scores. The authors\' own script agrees with mine.',
@@ -136,6 +140,8 @@ export const projects: Project[] = [
     ],
     links: [
       { label: 'Code and results', url: 'https://github.com/sarvesh-halbe/distill-rank' },
+      { label: '1B model', url: 'https://huggingface.co/SarveshHalbe/Llama-DistillRank-1B' },
+      { label: '0.4B model', url: 'https://huggingface.co/SarveshHalbe/DistillRank-0.4B' },
       { label: 'Paper I tested', url: 'https://arxiv.org/abs/2609.01947' },
     ],
     thumb: { src: '/projects/distill-rank-card.png', alt: 'Median wait for 100 passages, GPU memory and main-test score (nDCG@6). 0.4B student: 0.84 s, 3.3 GB, 0.490. 1B student: 1.05 s, 3.6 GB, 0.499. 4B teacher: 4.44 s, 9.4 GB, 0.551.' },
