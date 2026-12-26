@@ -50,6 +50,7 @@ export interface Project {
   metrics: Metric[];
   links: ProjectLink[];
   image?: { src: string; alt: string };
+  thumb?: { src: string; alt: string }; // card picture, if it should differ from image
 }
 
 // Placeholder entries for now. Your real entries are in projects.drafts.ts.
@@ -137,6 +138,7 @@ export const projects: Project[] = [
       { label: 'Code and results', url: 'https://github.com/sarvesh-halbe/distill-rank' },
       { label: 'Paper I tested', url: 'https://arxiv.org/abs/2609.01947' },
     ],
+    thumb: { src: '/projects/distill-rank-card.png', alt: 'Median wait for 100 passages, GPU memory and main-test score (nDCG@6). 0.4B student: 0.84 s, 3.3 GB, 0.490. 1B student: 1.05 s, 3.6 GB, 0.499. 4B teacher: 4.44 s, 9.4 GB, 0.551.' },
     image: { src: '/projects/distill-rank-methods.png', alt: 'Change in ranking score (nDCG@6) over the untrained 1B model for four training methods. On familiar questions all four gain, from 0.069 to 0.117. On new kinds of questions only on-policy GRPO (+0.042) and offline distillation (+0.047) gain; off-policy GRPO is at −0.006 and SFT at −0.034.' },
   },
   // Hidden for now. Uncomment to show a fourth project.

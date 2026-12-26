@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- Source of public/projects/distill-rank-card.png. Open at 1280 x 640 and take a screenshot.
+     Numbers: speed and main-test tables in the distill-rank README. -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../node_modules/@fontsource/zen-kaku-gothic-new/500.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/zen-kaku-gothic-new/700.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 1280px; height: 640px; padding: 44px 104px; background: #0b0c0e; color: #e8e6e1;
+    font: 500 50px/1 'Zen Kaku Gothic New', sans-serif; display: flex; flex-direction: column; justify-content: space-between; }
+  h1 { margin: 0; font-size: 60px; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th { font-size: 36px; line-height: 1.15; font-weight: 500; color: #b4b2ad; text-align: right; vertical-align: bottom; padding: 0 0 16px; }
+  td { text-align: right; padding: 23px 0; border-top: 2px solid #33373a; }
+  th:first-child, td:first-child { text-align: left; }
+  .hit td { color: #f0bd6e; font-weight: 700; }
+  p { margin: 0; font-size: 28px; color: #b4b2ad; }
+</style>
+<h1>DistillRank: 4× faster reranking</h1>
+<table>
+  <tr><th>Model</th><th>Wait</th><th>GPU<br>memory</th><th>Score</th></tr>
+  <tr><td>0.4B student</td><td>0.84 s</td><td>3.3 GB</td><td>0.490</td></tr>
+  <tr class="hit"><td>1B student</td><td>1.05 s</td><td>3.6 GB</td><td>0.499</td></tr>
+  <tr><td>4B teacher</td><td>4.44 s</td><td>9.4 GB</td><td>0.551</td></tr>
+</table>
+<p>Median wait for 100 passages, RTX 4070 Ti. Score: nDCG@6, main test.</p>
